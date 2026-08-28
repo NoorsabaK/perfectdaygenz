@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE PERFECT DAY™</title>
+<link rel="icon" type="image" href="favic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Permanent+Marker&family=Bungee&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --ink:#0A0A0A;
+    --blue:#F1F1F1;
+    --bubblegum:#E7E7E7;
+    --mint:#F4F4F4;
+    --lime:#ECECEC;
+    --lavender:#F0F0F0;
+    --hot:#EF4F9D;
+    --pop:#EF4F9D;
+    --track-bg:#e8e8e8;
+    --serif:'Playfair Display', serif;
+    --body:'DM Sans', sans-serif;
+    --marker:'Permanent Marker', cursive;
+    --bungee:'Bungee', cursive;
+  }
+  html[data-theme="dark"]{
+    --paper:#0A0A0A;
+    --ink:#F5F5F5;
+    --blue:#163A2A;
+    --bubblegum:#205238;
+    --mint:#174B35;
+    --lime:#2B5E3F;
+    --lavender:#244B35;
+    --hot:#39FF88;
+    --pop:#20C968;
+    --track-bg:#17231C;
+  }
+    html[data-theme="dark"] #btn-guest{
+    background-color: #1FCC5C;
+    color: #000000;
+  }
+  html[data-theme="dark"] .nav-toggle{
+    color: #FFFFFF;
+    border-color: #c29d9d;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    position:relative;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .3s ease, color .3s ease;
+  }
+  nav, .card, .choice-btn, .persona-card, .modal-box, .notif, .receipt, .tea-card, .about-card, .bar-track, #mini-stats, .response-banner, .disclaimer, .sidebar-card{
+    transition:background-color .3s ease, color .3s ease, border-color .3s ease;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;}
+  button{font-family:var(--body);cursor:pointer;}
+  ::selection{background:var(--hot);color:var(--paper);}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+  }
+
+  /* ---------- Navv ---------- */
+  nav{
+    position:sticky;top:0;z-index:500;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:var(--paper);
+    border-bottom:3px solid var(--ink);
+  }
+  .nav-brand{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:22px;
+    letter-spacing:-0.5px;
+  }
+  .nav-links{display:flex;gap:6px;align-items:center;}
+  .nav-links button{
+    border:none;
+    font-size:13px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;
+    padding:8px 14px;border-radius:999px;
+    border:2px solid transparent;
+    transition:border-color .15s;
+    font-family:var(--body);
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    border: 2px solid var(--ink) !important;
+  }
+  .nav-links button:hover{border-color:var(--ink);}
+  .nav-links button.active{background:var(--ink);color:var(--paper);}
+  .nav-links button.hide{display:none;}
+  .theme-toggle{
+    background:var(--ink) !important;color:var(--paper) !important;
+    border:2px solid var(--ink) !important;
+  }
+  .nav-toggle{
+    display:none;
+    background:none;border:2px solid var(--ink);
+    border-radius:10px;
+    font-size:20px;
+    padding:4px 12px;
+    line-height:1;
+  }
+  @media(max-width:820px){
+    .nav-toggle{display:block;}
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:var(--paper);
+      border-bottom:3px solid var(--ink);
+      max-height:0;overflow:hidden;
+      transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:420px;}
+    .nav-links button{
+      width:100%;text-align:left;border-radius:0;
+      padding:14px 22px;border-bottom:1px solid rgba(22,22,22,.1);
+      border-color:transparent !important;
+    }
+    .nav-links button.active{background:var(--lime);color:var(--ink);}
+    .theme-toggle{background:var(--ink) !important;color:var(--paper) !important;}
+    nav{position:relative;flex-wrap:wrap;}
+  }
+  @media(max-width:480px){
+    .nav-brand{font-size:15px;}
+  }
+
+  /* ---------- STAT barr ---------- */
+  #mini-stats{
+    display:none;
+    gap:10px;
+    padding:8px 28px;
+    background:var(--ink);
+    color:var(--paper);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  #mini-stats.show{display:flex;}
+  .mini-stat{display:flex;align-items:center;gap:6px;}
+  .mini-bar{width:52px;height:6px;background:rgba(128,128,128,.35);border-radius:4px;overflow:hidden;flex-shrink:0;}
+  .mini-fill{height:100%;background:var(--pop);transition:width .4s ease;}
+
+  /* ---------- VIEWS ---------- */
+  .view{display:none;min-height:70vh;}
+  .view.active{display:block;}
+  .wrap{max-width:960px;margin:0 auto;padding:60px 24px 100px;}
+
+  /* ---------- hhhero---------- */
+  .hero{
+    position:relative;
+    padding:90px 24px 60px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-tag{
+    font-family:var(--marker);
+    font-size:15px;
+    color:var(--hot);
+    display:inline-block;
+    transform:rotate(-3deg);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(56px, 13vw, 130px);
+    line-height:.88;
+    margin:0 auto;
+    letter-spacing:-2px;
+    text-align:center;
+    width:100%;
+  }
+  .hero h1 .accent{
+    font-style:italic;
+    color:var(--hot);
+    -webkit-text-stroke:0;
+  }
+  .hero-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(16px,2.4vw,22px);
+    margin:22px auto 8px;
+    max-width:560px;
+  }
+  .disclaimer{
+    font-size:12px;
+    max-width:460px;
+    margin:20px auto 34px;
+    padding:12px 16px;
+    border:2px dashed var(--ink);
+    background:var(--lime);
+    transform:rotate(-1deg);
+    font-weight:700;
+  }
+  .disclaimer b{font-family:var(--bungee);font-size:11px;letter-spacing:.03em;}
+  .hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .float-shapes span{
+    position:absolute;
+    font-family:var(--serif);font-style:italic;font-weight:700;
+    opacity:.5;pointer-events:none;
+  }
+
+  /* ---------- Butto ---------- */
+  .btn{
+    display:inline-block;
+    padding:15px 26px;
+    border:2.5px solid var(--ink);
+    background:var(--paper);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    border-radius:999px;
+    transition:transform .12s, box-shadow .12s, background .12s;
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  .btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-pink{background:var(--hot);color:var(--paper);}
+  .btn-blue{background:var(--blue);}
+  .btn-mint{background:var(--mint);}
+  .btn-lav{background:var(--lavender);}
+  .btn small{display:block;font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;opacity:.7;margin-top:2px;}
+
+  /* ---------- cc ---------- */
+  .card{
+    background:var(--paper);
+    border:2.5px solid var(--ink);
+    border-radius:18px;
+    padding:26px;
+    position:relative;
+  }
+  .tape{
+    position:absolute;top:-14px;left:50%;
+    transform:translateX(-50%) rotate(-4deg);
+    width:70px;height:24px;
+    background:rgba(214,214,180,.75);
+    border:1px solid rgba(0,0,0,.1);
+  }
+  .stamp{
+    position:absolute;top:14px;right:14px;
+    border:2px solid var(--hot);
+    color:var(--hot);
+    border-radius:50%;
+    width:56px;height:56px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--bungee);
+    font-size:9px;text-align:center;
+    transform:rotate(12deg);
+    line-height:1.1;
+  }
+
+  /* ---------- Pp ---------- */
+  .persona-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;
+  }
+  @media(max-width:720px){.persona-grid{grid-template-columns:1fr;}}
+  .persona-card{
+    background:var(--blue);
+    border:2.5px solid var(--ink);
+    border-radius:20px;
+    padding:26px 18px;
+    text-align:center;
+    font-weight:700;
+    font-family:var(--serif);
+    font-size:18px;
+    transition:transform .15s;
+  }
+  .persona-card:nth-child(2){background:var(--bubblegum);}
+  .persona-card:nth-child(3){background:var(--lavender);}
+  .persona-card:hover{transform:rotate(-1deg) scale(1.03);}
+  .persona-reply{
+    margin-top:18px;font-family:var(--marker);color:var(--hot);font-size:18px;
+    min-height:26px;
+  }
+
+  /* ---------- GAME ---------- */
+  .stage-label{
+    font-family:var(--marker);
+    color:var(--hot);
+    font-size:14px;
+    margin-bottom:6px;
+  }
+  .stage-title{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(32px,6vw,54px);
+    margin:0 0 8px;
+    line-height:1;
+  }
+  .stage-prompt{font-size:16px;margin-bottom:28px;max-width:520px;}
+  .choice-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;}
+  @media(max-width:640px){.choice-grid{grid-template-columns:1fr;}}
+  .choice-btn{
+    text-align:left;
+    padding:18px 20px;
+    border:2.5px solid var(--ink);
+    border-radius:16px;
+    background:var(--mint);
+    font-weight:700;
+    font-size:15px;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .choice-grid .choice-btn:nth-child(2){background:var(--blue);}
+  .choice-grid .choice-btn:nth-child(3){background:var(--bubblegum);}
+  .choice-grid .choice-btn:nth-child(4){background:var(--lavender);}
+  .choice-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  .choice-btn .hover-tip{
+    display:block;font-family:var(--marker);font-weight:400;font-size:12px;color:var(--hot);
+    margin-top:6px; opacity:0; transition:opacity .15s;
+  }
+  .choice-btn:hover .hover-tip{opacity:1;}
+
+  .response-banner{
+    margin-top:26px;
+    padding:16px 20px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    font-size:15px;
+    display:none;
+  }
+  .response-banner.show{display:block;}
+  .response-banner b{font-family:var(--marker);color:var(--pop);font-size:16px;}
+  .stat-deltas{margin-top:10px;font-size:12px;display:flex;gap:14px;flex-wrap:wrap;}
+
+  .continue-row{margin-top:26px;display:flex;justify-content:flex-end;}
+ 
+  /* spray interrupt */
+
+  .spray{
+    font-family:var(--bungee);
+    color:var(--hot);
+    display:inline-block;
+    transform:rotate(-6deg);
+    text-shadow:2px 2px 0 var(--ink);
+  }
+
+  /* ---------- MOdaL (random events / bad decision) ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(22,22,22,.55);
+    display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{
+    background:var(--pop);
+    border:3px solid var(--ink);
+    border-radius:22px;
+    max-width:420px;width:100%;
+    padding:30px;
+    position:relative;
+    box-shadow:10px 10px 0 var(--ink);
+    animation:pop .25s ease;
+  }
+  @keyframes pop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-eyebrow{font-family:var(--marker);color:var(--ink);font-size:13px;}
+  .modal-title{font-family:var(--serif);font-weight:900;font-size:26px;margin:6px 0 14px;line-height:1.1;}
+  .modal-text{font-size:15px;margin-bottom:18px;}
+  .modal-stats{font-size:12px;font-weight:700;margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ---------- NOTooiiS ---------- */
+  #notif-stack{
+    position:fixed;bottom:20px;left:20px;z-index:900;
+    display:flex;flex-direction:column;gap:10px;
+    max-width:280px;
+  }
+  .notif{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:14px;
+    padding:12px 16px;
+    box-shadow:4px 4px 0 var(--ink);
+    animation:slidein .3s ease;
+    font-size:13px;
+  }
+  @keyframes slidein{from{transform:translateX(-30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .notif b{display:block;font-family:var(--bungee);font-size:10px;letter-spacing:.05em;color:var(--hot);margin-bottom:3px;}
+
+  /* ---------- BAD DECISION FLOATING BUTTON ---------- */
+  #bad-decision-btn{
+    position:fixed;bottom:22px;right:22px;z-index:800;
+    background:var(--hot);color:var(--paper);
+    border:3px solid var(--ink);
+    border-radius:999px;
+    padding:16px 22px;
+    font-family:var(--bungee);
+    font-size:12px;
+    letter-spacing:.03em;
+    box-shadow:5px 5px 0 var(--ink);
+    display:none;
+  }
+  #bad-decision-btn.show{display:block;}
+  #bad-decision-btn:hover{transform:rotate(-3deg);}
+
+  /* ---------- REsultt ---------- */
+  .receipt{
+    background:var(--paper);
+    border:2.5px dashed var(--ink);
+    border-radius:6px;
+    padding:36px 30px;
+    max-width:420px;
+    margin:0 auto;
+    font-family:'DM Sans',monospace;
+    text-align:center;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .receipt h3{font-family:var(--bungee);font-size:13px;letter-spacing:.08em;margin:0;}
+  .receipt .verdict{
+    font-family:var(--serif);font-weight:900;font-size:40px;margin:14px 0 4px;
+  }
+  .receipt-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dotted var(--ink);}
+  .receipt-score{font-family:var(--serif);font-weight:900;font-size:64px;margin:16px 0 0;color:var(--hot);}
+
+  .full-bars{display:grid;gap:16px;margin:36px 0;}
+  .bar-row label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;}
+  .bar-track{height:14px;background:var(--track-bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--pop);transition:width .6s ease;}
+
+  /* ---------- LOreeeeeeee ---------- */
+  .timeline{border-left:3px solid var(--ink);padding-left:24px;margin-top:30px;}
+  .timeline-item{position:relative;margin-bottom:22px;}
+  .timeline-item::before{
+    content:"";position:absolute;left:-31px;top:4px;
+    width:12px;height:12px;background:var(--hot);border:2px solid var(--ink);border-radius:50%;
+  }
+  .timeline-time{font-family:var(--marker);color:var(--hot);font-size:14px;}
+  .timeline-text{font-size:15px;margin-top:2px;}
+  .empty-state{
+    text-align:center;padding:60px 20px;font-family:var(--serif);font-style:italic;font-size:20px;opacity:.7;
+  }
+
+  /* ---------- TEaaaaaaaa ---------- */
+  .tea-card{
+    background:var(--bubblegum);
+    border:2.5px solid var(--ink);
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:18px;
+    position:relative;
+  }
+  .tea-card .breaking{font-family:var(--bungee);font-size:11px;color:var(--ink);letter-spacing:.05em;margin-bottom:8px;display:block;}
+  .tea-text{font-size:17px;font-weight:700;margin-bottom:16px;}
+  .vote-row{display:flex;gap:10px;}
+  .vote-btn{padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;font-size:12px;}
+  .vote-count{font-size:11px;margin-left:6px;opacity:.65;}
+
+  /* ---------- ABouttt ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;}
+  @media(max-width:640px){.about-grid{grid-template-columns:1fr;}}
+  .about-card{background:var(--mint);border:2.5px solid var(--ink);border-radius:18px;padding:22px;}
+  .about-card:nth-child(2){background:var(--lavender);}
+  .about-card:nth-child(3){background:var(--blue);}
+  .about-card:nth-child(4){background:var(--lime);}
+  .about-card h4{font-family:var(--serif);font-size:20px;margin:0 0 6px;}
+  .about-role{font-family:var(--marker);color:var(--hot);font-size:13px;margin-bottom:10px;}
+
+  /* ---------- LOin---------- */
+  .login-wrap{max-width:420px;margin:0 auto;padding:70px 20px 100px;}
+  .login-card{text-align:center;}
+  .input-field{
+    width:100%;
+    padding:14px 16px;
+    border:2.5px solid var(--ink);
+    border-radius:12px;
+    font-family:var(--body);
+    font-size:14px;
+    background:var(--paper);
+    margin-bottom:12px;
+  }
+  .input-field:focus{outline:3px solid var(--hot);outline-offset:1px;}
+  #user-greeting{
+    font-family:var(--marker);color:var(--hot);font-size:14px;
+    min-height:20px;margin-top:-6px;
+  }
+
+  /* ---------- HOME: FEATURE CARDS ---------- */
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px;
+  }
+  @media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.feature-grid{grid-template-columns:1fr;}}
+  .feature-card{
+    background:var(--blue);
+    border:2.5px solid var(--ink);
+    border-radius:16px;
+    padding:16px;
+    font-size:13px;
+    transition:transform .15s;
+  }
+  .feature-card:nth-child(5n+2){background:var(--bubblegum);}
+  .feature-card:nth-child(5n+3){background:var(--mint);}
+  .feature-card:nth-child(5n+4){background:var(--lavender);}
+  .feature-card:nth-child(5n+5){background:var(--lime);}
+  .feature-card:hover{transform:translateY(-4px) rotate(-1deg);}
+  .feature-num{font-family:var(--bungee);font-size:10px;color:var(--hot);display:block;margin-bottom:6px;}
+  .feature-card h5{font-family:var(--serif);font-size:16px;margin:0 0 4px;}
+
+  /* ---------- HOME: LIVE TICKER + TESTIMONIAL ---------- */
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+  @media(max-width:720px){.dash-grid{grid-template-columns:1fr;}}
+  .ticker-card{
+    background:var(--ink);color:var(--paper);
+    border-radius:18px;padding:24px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .ticker-label{font-family:var(--marker);color:var(--pop);font-size:13px;margin-bottom:6px;}
+  .ticker-num{font-family:var(--serif);font-weight:900;font-size:42px;}
+  .ticker-sub{font-size:12px;opacity:.7;margin-top:4px;}
+  .quote-card{
+    background:var(--lavender);
+    border:2.5px solid var(--ink);
+    border-radius:18px;padding:24px;
+    display:flex;flex-direction:column;justify-content:center;
+    min-height:120px;
+  }
+  .quote-text{font-family:var(--serif);font-style:italic;font-size:17px;transition:opacity .3s;}
+  .quote-by{font-family:var(--marker);color:var(--hot);font-size:12px;margin-top:10px;}
+
+  /* ---------- game intooo card ---------- */
+  .intro-card{max-width:520px;}
+  .intro-stat-preview{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;}
+  .intro-chip{
+    border:2px solid var(--ink);border-radius:999px;
+    padding:6px 12px;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.03em;
+    background:var(--mint);
+  }
+
+  /* ---------- LORE / TEA EMPTY-CARD ---------- */
+  .cta-card{
+    text-align:center;padding:50px 24px;
+  }
+  .cta-card p{font-family:var(--serif);font-style:italic;font-size:19px;margin-bottom:20px;}
+
+
+  /* ---------- Fb---------- */
+  .feedback-wrap{
+    max-width:760px;
+  }
+  .feedback-card{
+    padding:clamp(24px,5vw,42px);
+  }
+  .feedback-card .stage-prompt{
+    max-width:620px;
+    margin-bottom:30px;
+  }
+  .feedback-field{
+    margin-bottom:20px;
+  }
+  .feedback-field label{
+    display:block;
+    margin-bottom:8px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .feedback-control{
+    width:100%;
+    padding:13px 15px;
+    border:2px solid var(--ink);
+    border-radius:12px;
+    background:var(--paper);
+    color:var(--ink);
+    font:500 14px var(--body);
+    transition:border-color .2s ease, box-shadow .2s ease, background-color .3s ease, color .3s ease;
+  }
+  .feedback-control::placeholder{color:var(--ink);opacity:.45;}
+  .feedback-control:focus{
+    outline:none;
+    border-color:var(--hot);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--hot) 20%, transparent);
+  }
+  textarea.feedback-control{resize:vertical;min-height:140px;}
+  input[type="file"].feedback-control{
+    padding:9px;
+    cursor:pointer;
+  }
+  .feedback-file label span{
+    opacity:.55;
+    font-weight:500;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .feedback-help{
+    margin-top:6px;
+    font-size:11px;
+    opacity:.6;
+  }
+  .feedback-submit{
+    width:100%;
+    background:var(--hot);
+    color:#0A0A0A;
+    border:2px solid var(--ink);
+  }
+  .feedback-submit:hover{
+    background:var(--hot);
+  }
+  .feedback-message{
+    display:none;
+    margin-top:18px;
+    padding:12px 14px;
+    border:2px solid var(--ink);
+    border-radius:12px;
+    font-size:13px;
+    font-weight:700;
+  }
+  .feedback-message.show{display:block;}
+  .feedback-message.success{
+    background:var(--mint);
+    color:var(--ink);
+  }
+  .feedback-message.error{
+    background:var(--bubblegum);
+    color:var(--ink);
+  }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    border-top:3px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    padding:70px 28px 24px;
+    margin-top:20px;
+  }
+  .footer-inner{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 220px;
+    gap:80px;
+    align-items:start;
+  }
+  .footer-about{max-width:600px;}
+  .footer-logo{
+    font-family:var(--serif);
+    font-size:clamp(34px,5vw,62px);
+    font-weight:900;
+    letter-spacing:-2px;
+    line-height:.9;
+    margin-bottom:24px;
+  }
+  .footer-about p{
+    max-width:540px;
+    margin:0 0 18px;
+    font-size:14px;
+    line-height:1.8;
+    opacity:.75;
+  }
+  .footer-note{
+    display:inline-block;
+    font-family:var(--marker);
+    color:var(--hot);
+    font-size:13px;
+    transform:rotate(-2deg);
+  }
+  .footer-nav{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    border-left:2px solid rgba(255,255,255,.25);
+    padding-left:30px;
+  }
+  .footer-nav-title{
+    font-family:var(--bungee);
+    font-size:10px;
+    letter-spacing:.12em;
+    color:var(--hot);
+    margin-bottom:16px;
+  }
+  .footer-nav button{
+    appearance:none;
+    border:0;
+    border-bottom:1px solid rgba(255,255,255,.18);
+    background:none;
+    color:var(--paper);
+    width:100%;
+    padding:9px 0;
+    text-align:left;
+    font-family:var(--body);
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    transition:padding-left .15s ease,color .15s ease;
+  }
+  .footer-nav button:hover{
+    padding-left:8px;
+    color:var(--hot);
+  }
+  .footer-bottom{
+    width:100%;
+    max-width:1100px;
+    margin:55px auto 0;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.2);
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    opacity:.45;
+  }
+
+  html[data-theme="dark"] .site-footer{
+    background:#101812;
+  color:#F5F5F5;
+  border-top-color:#F5F5F5;
+}
+  
+  html[data-theme="dark"] .footer-note,
+  html[data-theme="dark"] .footer-nav-title{
+    color:var(--hot);
+  }
+html[data-theme="dark"] .footer-nav button{
+  color:#F5F5F5;
+}
+
+html[data-theme="dark"] .footer-nav button:hover{
+  color:#39FF88;
+}
+  @media(max-width:720px){
+    .site-footer{padding:55px 20px 22px;}
+    .footer-inner{grid-template-columns:1fr;gap:45px;}
+    .footer-about{max-width:100%;}
+    .footer-logo{font-size:clamp(38px,12vw,58px);}
+    .footer-about p{font-size:13px;line-height:1.7;}
+    .footer-nav{width:100%;border-left:0;border-top:2px solid rgba(255,255,255,.25);padding-left:0;padding-top:24px;}
+    .footer-nav button{padding:12px 0;}
+    .footer-bottom{margin-top:40px;flex-direction:column;gap:7px;}
+  }
+  
+.tea-card{
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+.tea-text{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  white-space:normal;
+}
+
+.vote-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.vote-btn{
+  background:var(--paper);
+  color:var(--ink);
+  border-color:var(--ink);
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .tea-card{
+  background:var(--bubblegum);
+  color:var(--ink);
+  border-color:var(--ink);
+}
+
+html[data-theme="dark"] .tea-card .breaking{
+  color:var(--ink);
+}
+
+html[data-theme="dark"] .vote-btn{
+  background:#0A0A0A;
+  color:#F5F5F5;
+  border-color:#F5F5F5;
+}
+
+html[data-theme="dark"] .vote-btn:hover{
+  background:#39FF88;
+  color:#0A0A0A;
+  border-color:#39FF88;
+}
+
+
+/* SMALL SCREENS */
+@media(max-width:600px){
+
+  .tea-card{
+    padding:18px;
+  }
+
+  .tea-text{
+    font-size:15px;
+    line-height:1.45;
+  }
+
+  .vote-row{
+    width:100%;
+  }
+
+  .vote-btn{
+    font-size:11px;
+    padding:8px 13px;
+  }
+}
+
+
+
+  @media (max-width:820px){
+    nav{
+      padding:12px 18px;
+    }
+    .nav-brand{
+      min-width:0;
+      max-width:calc(100% - 58px);
+      font-size:clamp(16px,4vw,22px);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .nav-toggle{
+      flex:0 0 auto;
+      background:var(--paper) !important;
+      color:var(--ink) !important;
+      border:2px solid var(--ink) !important;
+      min-width:44px;
+      min-height:38px;
+    }
+    .nav-links button{
+      min-width:0;
+      box-sizing:border-box;
+      background:var(--paper) !important;
+      color:var(--ink) !important;
+    }
+    .nav-links button.active{
+      background:var(--lime) !important;
+      color:var(--ink) !important;
+    }
+    .nav-links .theme-toggle{
+      background:var(--ink) !important;
+      color:var(--paper) !important;
+    }
+    .wrap{
+      width:100%;
+      max-width:100%;
+      padding:48px 20px 80px;
+    }
+    .hero{
+      padding:70px 18px 48px;
+    }
+    .hero h1{
+      max-width:100%;
+      font-size:clamp(48px,13vw,96px);
+      overflow-wrap:break-word;
+    }
+    .hero-sub,.disclaimer,.stage-prompt{
+      max-width:100%;
+    }
+    .hero-buttons .btn{
+      max-width:100%;
+    }
+    .card,
+    .choice-btn,
+    .persona-card,
+    .about-card,
+    .tea-card,
+    .quote-card,
+    .ticker-card,
+    .receipt,
+    .feedback-card{
+      max-width:100%;
+    }
+    .choice-btn{
+      min-width:0;
+      overflow-wrap:anywhere;
+    }
+    .modal-box{
+      max-width:100%;
+      max-height:calc(100svh - 40px);
+      overflow:auto;
+      padding:24px;
+    }
+    #notif-stack{
+      left:12px;
+      right:12px;
+      max-width:none;
+      width:auto;
+    }
+    #bad-decision-btn{
+      right:12px;
+      bottom:12px;
+      max-width:calc(100vw - 24px);
+      padding:13px 17px;
+      font-size:11px;
+    }
+    .feedback-wrap{
+      width:100%;
+      max-width:760px;
+      margin:0 auto;
+    }
+    .feedback-control{
+      min-width:0;
+      max-width:100%;
+    }
+    textarea.feedback-control{
+      width:100%;
+    }
+  }
+
+  @media (max-width:600px){
+    .wrap{
+      padding:38px 16px 70px;
+    }
+    .hero{
+      padding:58px 14px 40px;
+    }
+    .hero-tag{
+      font-size:13px;
+      max-width:100%;
+    }
+    .hero h1{
+      font-size:clamp(44px,14.5vw,78px);
+      letter-spacing:-1.5px;
+    }
+    .hero-sub{
+      font-size:17px;
+      margin-top:18px;
+    }
+    .disclaimer{
+      font-size:11px;
+      padding:11px 13px;
+    }
+    .hero-buttons{
+      gap:11px;
+    }
+    .hero-buttons .btn{
+      width:100%;
+    }
+    .stage-title{
+      font-size:clamp(30px,9vw,46px);
+    }
+    .stage-prompt{
+      font-size:14px;
+    }
+    .card{
+      padding:20px;
+      border-radius:16px;
+    }
+    .persona-grid,
+    .feature-grid,
+    .dash-grid,
+    .about-grid{
+      grid-template-columns:1fr;
+    }
+    .persona-card{
+      padding:22px 16px;
+    }
+    .choice-btn{
+      padding:16px;
+      font-size:14px;
+    }
+    .response-banner{
+      font-size:14px;
+      padding:14px 16px;
+    }
+    .continue-row{
+      justify-content:stretch;
+    }
+    .continue-row .btn{
+      width:100%;
+    }
+    .receipt{
+      padding:28px 20px;
+    }
+    .receipt .verdict{
+      font-size:clamp(30px,9vw,40px);
+    }
+    .receipt-score{
+      font-size:clamp(48px,16vw,64px);
+    }
+    .timeline{
+      padding-left:19px;
+      margin-left:3px;
+    }
+    .timeline-item::before{
+      left:-26px;
+    }
+    .tea-card{
+      padding:18px;
+    }
+    .tea-text{
+      font-size:15px;
+      line-height:1.45;
+    }
+    .vote-row{
+      width:100%;
+      flex-wrap:wrap;
+    }
+    .vote-btn{
+      padding:8px 13px;
+      font-size:11px;
+    }
+    .feedback-card{
+      padding:20px;
+    }
+    .feedback-control{
+      font-size:14px;
+      padding:12px 13px;
+    }
+    input[type="file"].feedback-control{
+      font-size:12px;
+    }
+    .footer-logo{
+      overflow-wrap:anywhere;
+    }
+  }
+
+  @media (max-width:380px){
+    nav{
+      padding:10px 12px;
+    }
+    .nav-brand{
+      font-size:15px;
+    }
+    .nav-toggle{
+      min-width:40px;
+      padding:4px 9px;
+      font-size:18px;
+    }
+    .wrap{
+      padding-left:12px;
+      padding-right:12px;
+    }
+    .hero{
+      padding-left:10px;
+      padding-right:10px;
+    }
+    .hero h1{
+      font-size:clamp(40px,15vw,62px);
+    }
+    .card,
+    .feedback-card{
+      padding:16px;
+    }
+    .btn{
+      padding:13px 18px;
+    }
+    .footer-inner{
+      gap:34px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand" id="nav-brand">PERFECT.DAY</div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <div class="nav-links" id="nav-links">
+    <button data-nav="landing">Home</button>
+    <button data-nav="game">Game</button>
+    <button data-nav="lore">Lore</button>
+    <button data-nav="tea">Tea</button>
+    <button data-nav="results" id="nav-results" class="hide">Report</button>
+    <button data-nav="about">About</button>
+    <button data-nav="feedback">Feedback</button>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark and light theme">☾</button>
+  </div>
+</nav>
+
+<div id="mini-stats"></div>
+
+<!-- LOGIN-->
+<section class="view active" id="view-login">
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="tape"></div>
+      <p class="stage-label" style="justify-content:center;">access required</p>
+      <h2 class="stage-title" style="font-size:clamp(26px,6vw,38px);">Sign In To Ruin Your Day</h2>
+      <p class="stage-prompt" style="margin:0 auto 22px;">No real accounts. No real security. Just vibes.</p>
+      <form id="login-form">
+        <input class="input-field" id="login-name" type="text" placeholder="What should we call you?" required>
+        <input class="input-field" id="login-pass" type="password" placeholder="Password (literally anything works)" required>
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:6px;">Enter PERFECT.DAY</button>
+      </form>
+      <button class="btn btn-mint" id="btn-guest" style="width:100%;margin-top:10px;">Continue As Guest</button>
+      <div class="persona-reply" id="login-reply"></div>
+    </div>
+  </div>
+</section>
+
+<!--  LANDING  -->
+<section class="view" id="view-landing">
+  <div class="hero float-shapes">
+    <span style="top:14%;left:6%;font-size:32px;transform:rotate(-8deg);">✦</span>
+    <span style="top:22%;right:8%;font-size:26px;transform:rotate(10deg);">☆</span>
+    <span style="bottom:10%;left:12%;font-size:20px;transform:rotate(6deg);">✧</span>
+
+    <div class="hero-tag">a totally realistic guide to having a perfect day</div>
+    <h1>THE<br>PERFECT<span class="accent"> DAY</span></h1>
+    <p class="hero-sub">Spoiler: it will not be perfect.</p>
+    <p id="user-greeting"></p>
+
+    <div class="disclaimer">
+      <b>WARNING —</b> side effects may include delusion, unnecessary spending, main-character syndrome, and missing the bus.
+    </div>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary" id="btn-begin">Begin My Perfect Day</button>
+      <button class="btn btn-pink" id="btn-bad-before">I've Made Bad Decisions Before</button>
+    </div>
+    <div class="persona-reply" id="landing-reply"></div>
+  </div>
+
+  <div class="wrap" style="padding-top:10px;">
+    <p class="stage-label" style="justify-content:center;text-align:center;">what's inside</p>
+    <h2 class="stage-title" style="text-align:center;font-size:clamp(24px,5vw,38px);">Five Stages. Zero Guarantees.</h2>
+    <div class="feature-grid" id="feature-grid"></div>
+
+    <div class="dash-grid">
+      <div class="ticker-card">
+        <div class="ticker-label">LIVE COUNTER</div>
+        <div class="ticker-num" id="ticker-num">0</div>
+        <div class="ticker-sub">perfect days ruined today, globally, allegedly</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text" id="quote-text">"Loading testimonial..."</div>
+        <div class="quote-by" id="quote-by"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="persona-section" style="display:none;padding-top:0;">
+    <p class="stage-label">before we begin...</p>
+    <h2 class="stage-title" style="font-size:clamp(28px,5vw,42px);">What kind of person are you?</h2>
+    <div class="persona-grid">
+      <button class="persona-card" data-persona="together">I have my life together</button>
+      <button class="persona-card" data-persona="figuring">I'm figuring it out</button>
+      <button class="persona-card" data-persona="plot">I'm just here for the plot</button>
+    </div>
+    <div class="persona-reply" id="persona-reply"></div>
+    <div class="continue-row" id="persona-continue" style="display:none;justify-content:center;margin-top:24px;">
+      <button class="btn btn-primary" id="btn-persona-continue">Continue →</button>
+    </div>
+  </div>
+</section>
+
+<!--fun game -->
+<section class="view" id="view-game">
+  <div class="wrap">
+    <div id="stage-container"></div>
+  </div>
+</section>
+
+<!-- hehelore  -->
+<section class="view" id="view-lore">
+  <div class="wrap">
+    <p class="stage-label">the receipts</p>
+    <h2 class="stage-title" style="font-size:clamp(30px,5vw,48px);">Today's Lore</h2>
+    <p class="stage-prompt">A live timeline of everything that happened during your day. Technically it's just JavaScript. Emotionally, it's evidence.</p>
+    <div id="timeline-container"></div>
+  </div>
+</section>
+
+<!--TEaeeeeeee-->
+<section class="view" id="view-tea">
+  <div class="wrap">
+    <p class="stage-label">the group chat</p>
+    <h2 class="stage-title" style="font-size:clamp(30px,5vw,48px);">Nothing Here Is Confidential</h2>
+    <p class="stage-prompt">Vote on today's most pressing, entirely fabricated drama.</p>
+    <button class="btn btn-pink" id="btn-generate-tea" style="margin-bottom:26px;">Generate Tea!!!</button>
+    <div id="tea-container"></div>
+  </div>
+</section>
+
+
+<!-- Result-->
+<section class="view" id="view-results">
+  <div class="wrap" id="results-container"></div>
+</section>
+<!--about-->
+<section class="view" id="view-about">
+  <div class="wrap">
+    <p class="stage-label">the fine print</p>
+    <h2 class="stage-title" style="font-size:clamp(30px,5vw,48px);">The People Behind The Problem</h2>
+    <p class="stage-prompt">PERFECT.DAY™ is maintained by a small, emotionally unstable team of internet-brained researchers.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>Head of Delusion</h4>
+        <div class="about-role">Chief Optimism Officer</div>
+        <p>Believes today will be different. It will not be different. She remains hopeful.</p>
+      </div>
+      <div class="about-card">
+        <h4>VP of Snoozing</h4>
+        <div class="about-role">Alarm Relations</div>
+        <p>Has never met an alarm he didn't personally betray. Seven alarms set daily. Zero honored.</p>
+      </div>
+      <div class="about-card">
+        <h4>Director of Chaos</h4>
+        <div class="about-role">Metrics & Vibes</div>
+        <p>Invented the Chaos Meter after a particularly unhinged Tuesday. Refuses to elaborate.</p>
+      </div>
+      <div class="about-card">
+        <h4>Financial (Non)Advisor</h4>
+        <div class="about-role">Spending Oversight, allegedly</div>
+        <p>Watched $38 disappear into snacks and called it "self-care." We do not employ a real accountant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEedbackkkK  -->
+<section class="view" id="view-feedback">
+  <div class="wrap feedback-wrap">
+    <div class="feedback-card card">
+      <div class="tape"></div>
+      <p class="stage-label">the suggestion box</p>
+      <h2 class="stage-title" style="font-size:clamp(30px,5vw,48px);">Share Your Thoughts</h2>
+      <p class="stage-prompt">Tell us what worked, what didn't, or what absolutely needs to be added to this questionable experiment.</p>
+
+      <form id="feedback" novalidate>
+        <div class="feedback-field">
+          <label for="username">Your Name</label>
+          <input type="text" id="username" name="username" class="feedback-control" placeholder="What should we call you?" required>
+        </div>
+
+        <div class="feedback-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="feedback-control" placeholder="you@example.com" required>
+          <div id="emailHelp" class="feedback-help">We'll use this only if we need to follow up. Probably.</div>
+        </div>
+
+        <div class="feedback-field">
+          <label for="message">Feedback or New Information</label>
+          <textarea id="message" name="message" class="feedback-control" rows="5" placeholder="Tell us what you think or share new details..."></textarea>
+        </div>
+
+        <div class="feedback-field feedback-file">
+          <label for="file">Upload Supporting Files <span>(Optional)</span></label>
+          <input type="file" id="file" name="file" class="feedback-control">
+        </div>
+
+        <button type="submit" class="btn feedback-submit">Submit Feedback</button>
+      </form>
+
+      <div id="error-msg" class="feedback-message" role="alert" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div id="notif-stack"></div>
+
+<button id="bad-decision-btn">Make a Bad Decision >_< </button>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+<!--foot-->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="footer-logo">PERFECT.DAY™</div>
+      <p>
+        A completely unnecessary guide to having a supposedly perfect day.
+        Make questionable choices, collect imaginary statistics, and discover
+        what kind of person you become when nobody is watching.
+      </p>
+      <span class="footer-note">Scientifically unverified. Emotionally accurate.</span>
+    </div>
+
+    <div class="footer-nav">
+      <span class="footer-nav-title">EXPLORE</span>
+      <button data-nav="landing">Home</button>
+      <button data-nav="game">Game</button>
+      <button data-nav="lore">Lore</button>
+      <button data-nav="tea">Tea</button>
+      <button data-nav="about">About</button>
+      <button data-nav="feedback">Feedback</button>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 PERFECT.DAY™</span>
+    <span>Almost broke my laptop in process. hehe</span>
+  </div>
+</footer>
+
+<script>
+/*state*/
+const state = {
+  user: null,
+  persona: null,
+  started: false,
+  stats: { happiness:50, energy:50, productivity:50, chaos:20, mce:40, money:0 },
+  lore: [],
+  clockMinutes: 7*60, 
+  stageIndex: 0,
+  ending: null,
+  teaVotes: {} 
+};
+const STAT_KEYS = ['happiness','energy','productivity','chaos','mce'];
+const STAT_LABELS = {happiness:'Happiness',energy:'Energy',productivity:'Productivity',chaos:'Chaos',mce:'Main Character Energy'};
+
+function clamp(v){ return Math.max(0, Math.min(100, v)); }
+
+function applyDeltas(deltas){
+  for(const k in deltas){
+    if(k==='money'){ state.stats.money += deltas.money; }
+    else if(STAT_KEYS.includes(k)){ state.stats[k] = clamp(state.stats[k] + deltas[k]); }
+  }
+  renderMiniStats();
+}
+
+function fmtTime(mins){
+  mins = ((mins % (24*60)) + 24*60) % (24*60);
+  let h = Math.floor(mins/60);
+  const m = mins % 60;
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  let h12 = h % 12; if(h12===0) h12=12;
+  return `${h12}:${m.toString().padStart(2,'0')} ${ampm}`;
+}
+
+function addLore(text, minuteOverride){
+  if(minuteOverride !== undefined) state.clockMinutes = minuteOverride;
+  state.lore.push({ time: fmtTime(state.clockMinutes), text });
+}
+
+function advanceClock(mins){ state.clockMinutes += mins; }
+
+/* NAV */
+const views = ['login','landing','game','lore','tea','results','about','feedback'];
+function showView(name){
+  views.forEach(v=>{
+    document.getElementById('view-'+v).classList.toggle('active', v===name);
+  });
+  document.querySelectorAll('.nav-links button[data-nav]').forEach(b=>{
+    b.classList.toggle('active', b.dataset.nav===name);
+  });
+  if(name==='lore') renderLore();
+  if(name==='tea') ensureTeaSeeded();
+  if(name==='game' && !state.started) renderGameIntro();
+  closeMobileNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.nav-links button[data-nav]').forEach(b=>{
+  b.addEventListener('click', ()=> showView(b.dataset.nav));
+});
+
+/* ---------- mobile hamburger ---------- */
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', ()=>{
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  navToggle.textContent = isOpen ? '✕' : '☰';
+});
+function closeMobileNav(){
+  navLinks.classList.remove('open');
+  navToggle.setAttribute('aria-expanded','false');
+  navToggle.textContent = '☰';
+}
+
+/* ---------- theme toggle (dark / light) ---------- */
+const themeToggle = document.getElementById('theme-toggle');
+function setTheme(mode){
+  document.documentElement.setAttribute('data-theme', mode);
+  themeToggle.innerHTML = mode === 'dark' ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+}
+themeToggle.addEventListener('click', ()=>{
+  const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+setTheme('light');
+
+/* ---------- login ---------- */
+document.getElementById('login-form').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('login-name').value.trim() || 'Mystery Guest';
+  state.user = name;
+  document.getElementById('login-reply').textContent = `Welcome, ${name}. We already have concerns.`;
+  setTimeout(()=> enterSite(name), 500);
+});
+document.getElementById('btn-guest').addEventListener('click', ()=>{
+  state.user = 'Guest';
+  enterSite('Guest');
+});
+function enterSite(name){
+  document.getElementById('user-greeting').textContent = `Welcome back, ${name}. Let's see what happens this time.`;
+  showView('landing');
+}
+
+/* MINI STAT BAR*/
+function renderMiniStats(){
+  const el = document.getElementById('mini-stats');
+  el.classList.add('show');
+  el.innerHTML = STAT_KEYS.map(k=>{
+    return `<div class="mini-stat">${STAT_LABELS[k]}
+      <div class="mini-bar"><div class="mini-fill" style="width:${state.stats[k]}%"></div></div>
+    </div>`;
+  }).join('') + `<div class="mini-stat">$ Spent: ${Math.abs(state.stats.money)}</div>`;
+}
+
+/* landing */
+document.getElementById('btn-bad-before').addEventListener('click', ()=>{
+  document.getElementById('landing-reply').textContent = "That's exactly why we're here.";
+});
+document.getElementById('btn-begin').addEventListener('click', ()=>{
+  document.getElementById('persona-section').style.display='block';
+  document.getElementById('persona-section').scrollIntoView({behavior:'smooth'});
+});
+const personaReplies = {
+  together: "That's cute.",
+  figuring: "Relatable. Proceed with caution.",
+  plot: "Honestly, the most honest answer we get."
+};
+document.querySelectorAll('.persona-card').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    state.persona = c.dataset.persona;
+    document.getElementById('persona-reply').textContent = personaReplies[c.dataset.persona];
+    document.getElementById('persona-continue').style.display='flex';
+  });
+});
+document.getElementById('btn-persona-continue').addEventListener('click', ()=>{
+  startGame();
+});
+
+/* Game data */
+const STAGES = [
+  {
+    key:'morning', label:'Stage 01 — Morning', title:'You wake up.',
+    prompt:'Somewhere, an alarm is going off. This is your problem now.',
+    choices:[
+      { text:'Wake up early', tip:'ambitious of you', time:7*60, deltas:{productivity:15, energy:-5, chaos:-5, mce:5},
+        response:"Ambitious. Let's see how long that lasts." },
+      { text:'Snooze', tip:'a classic', time:8*60+30, deltas:{energy:5, productivity:-5, chaos:5},
+        response:"A bold and time-honored strategy." },
+      { text:'"I\'ll just rest my eyes"', tip:'you know how this ends', time:10*60+15, deltas:{energy:10, productivity:-15, chaos:10, mce:5},
+        response:"That is not what happened." },
+      { text:'Wake up at noon, pretend nothing happened', tip:'iconic honestly', time:12*60, deltas:{happiness:12, productivity:-20, chaos:15, mce:20},
+        response:"Honestly? More realistic." }
+    ]
+  },
+  {
+    key:'food', label:'Stage 02 — Food', title:'You need breakfast.',
+    prompt:'Something must be consumed. The clock is ticking. So is your stomach.',
+    choices:[
+      { text:'Healthy breakfast', tip:'look at you', deltas:{productivity:10, happiness:5, money:-8},
+        response:"Nutritionally sound. Suspicious, but sound." },
+      { text:'Cereal', tip:'a neutral choice', deltas:{happiness:8, chaos:2, money:-2},
+        response:"The people's breakfast." },
+      { text:'Order something', tip:'treat yourself', deltas:{happiness:15, money:-24, chaos:5},
+        response:"Delivery fee noted. Regret pending." },
+      { text:'Drink coffee, call it breakfast', tip:'a lifestyle choice', deltas:{energy:10, productivity:-10, chaos:15},
+        response:"Nutrition department has been notified." }
+    ]
+  },
+  {
+    key:'social', label:'Stage 03 — Social Life', title:'Your friend texts: "come out"',
+    prompt:'The group chat is watching. What do you do.',
+    choices:[
+      { text:'GO', tip:'you will regret this tomorrow', deltas:{happiness:15, energy:-10, money:-20, chaos:10, mce:15},
+        response:"You went. History will remember this." },
+      { text:'STAY HOME', tip:'no thoughts, just peace', deltas:{energy:15, productivity:10, happiness:-5},
+        response:"A responsible decision. Boring, but responsible." },
+      { text:'Leave on delivered for 6 hours, then "SORRY JUST SAW THIS"', tip:'certified move', deltas:{chaos:25, mce:30, happiness:5},
+        response:"+100% Gen-Z accuracy bonus applied." }
+    ]
+  },
+  {
+    key:'sidequest', label:'Stage 04 — Side Quest', title:'SIDE QUEST UNLOCKED',
+    prompt:'You went outside for one thing. You have returned with a story instead.',
+    isAuto:true,
+    outcomes:[
+      "a candle, sunglasses, three snacks, and no idea what you originally needed.",
+      "someone else's umbrella, a new plant, and a receipt for $41 you can't explain.",
+      "a free sticker, a stranger's life story, and zero of the errands you left for.",
+      "a very confident opinion about a bakery you walked past one time."
+    ]
+  },
+  {
+    key:'night', label:'Stage 05 — Night', title:'You decide how the day ends.',
+    prompt:'This is the final decision. Choose wisely, or don\'t — that tracks too.',
+    choices:[
+      { text:'Productive night', tip:'wow, okay', deltas:{productivity:20, chaos:-10},
+        response:"Look at you, closing out strong." },
+      { text:'Movie night', tip:'comfortable choice', deltas:{happiness:10, energy:5},
+        response:"Low stakes. Correct choice." },
+      { text:'Going out', tip:'again??', deltas:{mce:20, money:-30, chaos:15, energy:-15},
+        response:"Round two. No notes." },
+      { text:'Existential crisis', tip:'be so fr', deltas:{chaos:30, happiness:-10, mce:15},
+        response:"On schedule, as always." },
+      { text:'Sleep at a reasonable time', tip:'unbothered', deltas:{energy:20, chaos:-15},
+        response:"A whole functional adult. Shocking." },
+      { text:'Scroll until 3:17 AM', tip:'you know you want to', deltas:{chaos:25, energy:-20, mce:10},
+        response:"3:17 AM. A bold choice." }
+    ]
+  }
+];
+
+const RANDOM_EVENTS = [
+  { eyebrow:'RANDOM EVENT', title:'Your phone is at 3%.',
+    options:[
+      {text:'PANIC', deltas:{chaos:10, happiness:-5}},
+      {text:'PRETEND IT\'S FINE', deltas:{chaos:5, mce:5}},
+      {text:'LIVE OFFLINE', deltas:{chaos:-10, happiness:5}}
+    ]},
+  { eyebrow:'SOCIAL DAMAGE', title:'You accidentally liked a post from 2019.',
+    options:[{text:'Accept your fate', deltas:{chaos:15, happiness:-8}}] },
+  { eyebrow:'INCOMING', title:'Your friend said: "We need to talk."',
+    options:[{text:'ENTER SURVIVAL MODE', deltas:{chaos:20, energy:-10}}] },
+  { eyebrow:'CONFIDENCE +80', title:'Someone complimented your outfit.',
+    options:[{text:'THE FIT IS FITTING', deltas:{happiness:15, mce:15}}] }
+];
+
+const NOTIFS = [
+  {who:'GROUP CHAT', text:'"who\'s awake"'},
+  {who:'BANK', text:'Your financial decisions are becoming concerning.'},
+  {who:'MOM', text:'Did you eat?'},
+  {who:'PERFECT.DAY', text:'We regret allowing you to choose.'}
+];
+
+/* Game flow */
+function startGame(){
+  state.started = true;
+  state.stageIndex = 0;
+  state.clockMinutes = 7*60;
+  addLore('The day begins. No promises made yet.', 6*60+50);
+  showView('game');
+  renderMiniStats();
+  document.getElementById('bad-decision-btn').classList.add('show');
+  renderStage();
+}
+
+function renderGameIntro(){
+  const container = document.getElementById('stage-container');
+  container.innerHTML = `
+    <p class="stage-label">the simulation</p>
+    <h2 class="stage-title">Ready To Ruin A Perfectly Good Day?</h2>
+    <p class="stage-prompt">Five stages. Real consequences (fake, but emotionally real). Your stats update live as you make questionable choices.</p>
+    <div class="card intro-card">
+      <div class="tape"></div>
+      <p style="font-size:15px;margin-bottom:6px;">Today's stages:</p>
+      <div class="intro-stat-preview">
+        ${STAGES.map(s=>`<span class="intro-chip">${s.label.replace(/Stage \d+ — /,'')}</span>`).join('')}
+      </div>
+      <button class="btn btn-primary" id="intro-start-btn">Start The Day</button>
+    </div>
+  `;
+  document.getElementById('intro-start-btn').addEventListener('click', startGame);
+}
+
+function renderStage(){
+  const stage = STAGES[state.stageIndex];
+  const container = document.getElementById('stage-container');
+
+  if(stage.isAuto){
+    const outcome = stage.outcomes[Math.floor(Math.random()*stage.outcomes.length)];
+    container.innerHTML = `
+      <p class="stage-label">${stage.label}</p>
+      <h2 class="stage-title">${stage.title}</h2>
+      <div class="card">
+        <div class="tape"></div>
+        <p style="font-size:16px;">You went outside for one thing. You have returned with:</p>
+        <p style="font-family:var(--serif);font-size:20px;font-style:italic;margin:14px 0;">${outcome}</p>
+        <button class="btn btn-primary" id="accept-lore-btn">Accept The Lore</button>
+      </div>
+    `;
+    document.getElementById('accept-lore-btn').addEventListener('click', ()=>{
+      applyDeltas({chaos:15, money:-15, mce:10});
+      advanceClock(150);
+      addLore('Side quest resolved. Nothing was learned.');
+      nextStageOrEvent();
+    });
+    return;
+  }
+
+  container.innerHTML = `
+    <p class="stage-label">${stage.label}</p>
+    <h2 class="stage-title">${stage.title}</h2>
+    <p class="stage-prompt">${stage.prompt}</p>
+    <div class="choice-grid" id="choice-grid"></div>
+    <div class="response-banner" id="response-banner"></div>
+    <div class="continue-row" id="continue-row" style="display:none;">
+      <button class="btn btn-primary" id="continue-btn">Continue →</button>
+    </div>
+  `;
+  const grid = document.getElementById('choice-grid');
+  stage.choices.forEach((choice, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `${choice.text}<span class="hover-tip">${choice.tip}</span>`;
+    btn.addEventListener('click', ()=>{
+      Array.from(grid.children).forEach(b=> b.disabled = true);
+      applyDeltas(choice.deltas);
+      if(choice.time !== undefined) state.clockMinutes = choice.time;
+      else advanceClock(90);
+      addLore(choice.text + ' — ' + choice.response.replace(/^"|"$/g,''));
+
+      const banner = document.getElementById('response-banner');
+      const deltaText = Object.entries(choice.deltas).map(([k,v])=>{
+        const sign = v>0?'+':'';
+        const label = k==='money' ? '$' : STAT_LABELS[k];
+        return `${sign}${v}${k==='money'?'':' '+label}`;
+      }).join(' · ');
+      banner.innerHTML = `<b>${choice.response}</b><div class="stat-deltas">${deltaText}</div>`;
+      banner.classList.add('show');
+      document.getElementById('continue-row').style.display = 'flex';
+    });
+    grid.appendChild(btn);
+  });
+
+  document.addEventListener('click', function contHandler(e){
+    if(e.target && e.target.id === 'continue-btn'){
+      document.removeEventListener('click', contHandler);
+      nextStageOrEvent();
+    }
+  });
+}
+
+function nextStageOrEvent(){
+  // fire a notification sometimes
+  if(Math.random() < 0.55) fireNotification();
+
+  // random event after stage index 1 and 3 (food, sidequest)
+  if((state.stageIndex === 1 || state.stageIndex === 3) && Math.random() < 0.85){
+    showRandomEvent(()=> advanceStage());
+  } else {
+    advanceStage();
+  }
+}
+
+function advanceStage(){
+  state.stageIndex++;
+  if(state.stageIndex >= STAGES.length){
+    finishGame();
+  } else {
+    renderStage();
+  }
+}
+
+function showRandomEvent(onDone){
+  const ev = RANDOM_EVENTS[Math.floor(Math.random()*RANDOM_EVENTS.length)];
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <div class="modal-eyebrow">${ev.eyebrow}</div>
+    <div class="modal-title">${ev.title}</div>
+    <div id="modal-options"></div>
+  `;
+  const optWrap = document.createElement('div');
+  optWrap.style.display='flex';
+  optWrap.style.flexDirection='column';
+  optWrap.style.gap='10px';
+  ev.options.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className='btn btn-mint';
+    b.style.width='100%';
+    b.textContent = opt.text;
+    b.addEventListener('click', ()=>{
+      applyDeltas(opt.deltas);
+      addLore(`${ev.title} → ${opt.text}`);
+      closeModal();
+      onDone();
+    });
+    optWrap.appendChild(b);
+  });
+  box.appendChild(optWrap);
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+
+function fireNotification(){
+  const n = NOTIFS[Math.floor(Math.random()*NOTIFS.length)];
+  const stack = document.getElementById('notif-stack');
+  const el = document.createElement('div');
+  el.className = 'notif';
+  el.innerHTML = `<b>${n.who}</b>${n.text}`;
+  stack.appendChild(el);
+  setTimeout(()=>{ el.style.transition='opacity .4s'; el.style.opacity='0'; setTimeout(()=>el.remove(), 400); }, 4200);
+}
+
+/* bad dec */
+const BAD_DECISIONS = [
+  { text:'You have decided to cut your own bangs.', deltas:{chaos:20, mce:10} },
+  { text:'You bought something you absolutely did not need.', deltas:{money:-24, chaos:10} },
+  { text:'You texted "I miss you" to the wrong person.', deltas:{chaos:35, happiness:-15}, gameOver:true },
+  { text:'You started a workout plan at 11:52 PM.', deltas:{chaos:15, energy:-10, mce:10} },
+  { text:'You opened 14 tabs to look up one fact.', deltas:{chaos:12, productivity:-8} },
+  { text:'You made a five-year plan instead of doing today\'s task.', deltas:{mce:20, productivity:-15} }
+];
+document.getElementById('bad-decision-btn').addEventListener('click', ()=>{
+  const d = BAD_DECISIONS[Math.floor(Math.random()*BAD_DECISIONS.length)];
+  applyDeltas(d.deltas);
+  addLore('BAD DECISION: ' + d.text);
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <div class="modal-eyebrow">MAKE A BAD DECISION</div>
+    <div class="modal-title">${d.gameOver ? '<span class="spray">GAME OVER</span>' : d.text}</div>
+    ${d.gameOver ? `<p class="modal-text">${d.text}</p>` : ''}
+    <div class="modal-stats">${Object.entries(d.deltas).map(([k,v])=>`${v>0?'+':''}${v} ${k==='money'?'$':STAT_LABELS[k]}`).join(' · ')}</div>
+    <button class="btn btn-pink" id="modal-close-btn" style="width:100%;">${d.gameOver ? "Continue Living Anyway" : "Own It"}</button>
+  `;
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').classList.add('show');
+});
+
+/* resulttt */
+function finishGame(){
+  document.getElementById('bad-decision-btn').classList.remove('show');
+  document.getElementById('nav-results').classList.remove('hide');
+  const s = state.stats;
+  const score = clamp(Math.round((s.happiness*0.3 + s.mce*0.25 + (100-s.chaos)*0.15 + s.productivity*0.15 + s.energy*0.15)));
+
+  let ending;
+  if(s.chaos > 75 && s.mce > 70){
+    ending = { title:'THE DELUSIONAL OPTIMIST', line:"and somehow, you had a great time." };
+  } else if(s.productivity < 20 && s.energy > 60){
+    ending = { title:'THE PROFESSIONAL SNOOZER', line:"Frankly, we're impressed." };
+  } else if(s.mce > 80){
+    ending = { title:'THE MAIN CHARACTER', line:"Nothing happened. 10/10 cinema." };
+  } else if(s.productivity > 70 && s.chaos < 30){
+    ending = { title:'THE SUSPICIOUSLY FUNCTIONAL ADULT', line:"We don't trust it, but we respect it." };
+  } else if(s.chaos > 70){
+    ending = { title:'THE WALKING CHAOS EVENT', line:"A day best described as 'a lot.'" };
+  } else {
+    ending = { title:'THE CHAOTIC AVERAGE', line:"Statistically unremarkable. Personally, unforgettable." };
+  }
+  state.ending = ending;
+
+  const container = document.getElementById('results-container');
+  container.innerHTML = `
+    <p class="stage-label">final report</p>
+    <h2 class="stage-title">Your Perfect Day Report</h2>
+
+    <div class="full-bars">
+      ${STAT_KEYS.map(k=>`
+        <div class="bar-row">
+          <label><span>${STAT_LABELS[k]}</span><span>${s[k]}%</span></label>
+          <div class="bar-track"><div class="bar-fill" style="width:${s[k]}%"></div></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="receipt">
+      <h3>PERFECT.DAY™ — DAILY REPORT</h3>
+      <div class="verdict">${ending.title}</div>
+      <div class="receipt-row"><span>VIBE</span><span>suspiciously good</span></div>
+      <div class="receipt-row"><span>PRODUCTIVITY</span><span>${s.productivity}%</span></div>
+      <div class="receipt-row"><span>CHAOS</span><span>${s.chaos}%</span></div>
+      <div class="receipt-row"><span>MONEY SPENT</span><span>$${Math.abs(s.money)}</span></div>
+      <div class="receipt-row"><span>MAIN CHARACTER ENERGY</span><span>${s.mce}%</span></div>
+      <div class="receipt-score">${score}/100</div>
+      <p style="font-family:var(--serif);font-style:italic;margin-top:6px;">${ending.line}</p>
+    </div>
+
+    <div class="hero-buttons" style="margin-top:36px;">
+      <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+      <button class="btn btn-blue" id="btn-show-lore">Show My Lore</button>
+      <button class="btn btn-mint" id="btn-show-tea">Visit The Group Chat</button>
+    </div>
+  `;
+  document.getElementById('btn-play-again').addEventListener('click', resetGame);
+  document.getElementById('btn-show-lore').addEventListener('click', ()=> showView('lore'));
+  document.getElementById('btn-show-tea').addEventListener('click', ()=> showView('tea'));
+  showView('results');
+}
+
+function resetGame(){
+  state.started = false;
+  state.stats = { happiness:50, energy:50, productivity:50, chaos:20, mce:40, money:0 };
+  state.lore = [];
+  state.stageIndex = 0;
+  state.clockMinutes = 7*60;
+  document.getElementById('nav-results').classList.add('hide');
+  showView('landing');
+  document.getElementById('persona-section').style.display='none';
+  document.getElementById('persona-reply').textContent='';
+  document.getElementById('persona-continue').style.display='none';
+  document.getElementById('mini-stats').classList.remove('show');
+}
+
+/* loreeeeeee */
+function renderLore(){
+  const c = document.getElementById('timeline-container');
+  if(state.lore.length === 0){
+    c.innerHTML = `
+      <div class="card cta-card">
+        <div class="tape"></div>
+        <p>No lore yet. Nothing has gone wrong. Yet.</p>
+        <button class="btn btn-primary" id="lore-cta-btn">Start The Day</button>
+      </div>`;
+    document.getElementById('lore-cta-btn').addEventListener('click', ()=> showView('game'));
+    return;
+  }
+  c.innerHTML = `<div class="timeline">${state.lore.map(item=>`
+    <div class="timeline-item">
+      <div class="timeline-time">${item.time}</div>
+      <div class="timeline-text">${item.text}</div>
+    </div>`).join('')}</div>`;
+}
+
+/* TAeeeee timeeeeeeeeeee*/
+const TEA_SUBJECTS = ['Someone', 'Your roommate', 'A group chat regular', 'That one cousin', 'Someone from work', 'An unnamed source'];
+const TEA_ACTIONS = [
+  'said "I\'m on my way" while still in the shower.',
+  'said "five minutes" while still wearing a towel.',
+  'left a group chat and rejoined nine minutes later like nothing happened.',
+  'claimed they "didn\'t see the text" that was read at 2:14 AM.',
+  'said "let\'s do it next week" for the third consecutive week.',
+  'posted a story that was clearly, unmistakably, about someone.',
+  'said "I\'m not mad" in a font that suggested otherwise.',
+  'called it a "quick coffee" that lasted four hours.'
+];
+let teaCounter = 0;
+function generateTeaCard(){
+  const subject = TEA_SUBJECTS[Math.floor(Math.random()*TEA_SUBJECTS.length)];
+  const action = TEA_ACTIONS[Math.floor(Math.random()*TEA_ACTIONS.length)];
+  const id = 'tea-' + (teaCounter++);
+  state.teaVotes[id] = {liar:0, relatable:0};
+
+  const card = document.createElement('div');
+  card.className = 'tea-card';
+  card.innerHTML = `
+    <span class="breaking">BREAKING</span>
+    <div class="tea-text">${subject} ${action}</div>
+    <div class="vote-row">
+      <button class="vote-btn" data-id="${id}" data-type="liar">LIAR <span class="vote-count">0</span></button>
+      <button class="vote-btn" data-id="${id}" data-type="relatable">RELATABLE <span class="vote-count">0</span></button>
+    </div>
+  `;
+  document.getElementById('tea-container').prepend(card);
+
+  card.querySelectorAll('.vote-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const type = b.dataset.type;
+      state.teaVotes[id][type]++;
+      b.querySelector('.vote-count').textContent = state.teaVotes[id][type];
+    });
+  });
+}
+document.getElementById('btn-generate-tea').addEventListener('click', generateTeaCard);
+
+let teaSeeded = false;
+function ensureTeaSeeded(){
+  if(teaSeeded) return;
+  teaSeeded = true;
+  generateTeaCard();
+  generateTeaCard();
+}
+
+/* feat smth */
+const FEATURE_CARDS = [
+  { num:'01', title:'Morning', text:'Wake up. Or don\'t. Time is a construct.' },
+  { num:'02', title:'Food', text:'Breakfast, allegedly. Nutrition department is watching.' },
+  { num:'03', title:'Social Life', text:'"Come out." Choose your own chaos.' },
+  { num:'04', title:'Side Quest', text:'You went out for one thing. You returned with lore.' },
+  { num:'05', title:'Night', text:'How it ends is up to you. Mostly.' }
+];
+function renderFeatureCards(){
+  const grid = document.getElementById('feature-grid');
+  grid.innerHTML = FEATURE_CARDS.map(f=>`
+    <div class="feature-card">
+      <span class="feature-num">${f.num}</span>
+      <h5>${f.title}</h5>
+      <p style="margin:0;">${f.text}</p>
+    </div>
+  `).join('');
+}
+renderFeatureCards();
+
+let ruinedCount = Math.floor(Math.random()*4000) + 8000;
+function renderTicker(){
+  document.getElementById('ticker-num').textContent = ruinedCount.toLocaleString();
+}
+renderTicker();
+setInterval(()=>{
+  ruinedCount += Math.floor(Math.random()*5) + 1;
+  renderTicker();
+}, 2200);
+
+const QUOTES = [
+  { text:'"I set 7 alarms. I ignored 7 alarms. I regret nothing."', by:'— a user, probably' },
+  { text:'"Spent $38 on snacks I did not need. 10/10 experience."', by:'— The Delusional Optimist' },
+  { text:'"I went outside for one thing. I came back with lore."', by:'— every side quest ever' },
+  { text:'"3:17 AM. A bold choice. Would repeat."', by:'— The Professional Snoozer' },
+  { text:'"Nothing happened. 10/10 cinema."', by:'— The Main Character' }
+];
+let quoteIndex = 0;
+function renderQuote(){
+  const q = QUOTES[quoteIndex];
+  const textEl = document.getElementById('quote-text');
+  const byEl = document.getElementById('quote-by');
+  textEl.style.opacity = 0;
+  setTimeout(()=>{
+    textEl.textContent = q.text;
+    byEl.textContent = q.by;
+    textEl.style.opacity = 1;
+  }, 250);
+  quoteIndex = (quoteIndex + 1) % QUOTES.length;
+}
+renderQuote();
+setInterval(renderQuote, 4500);
+
+
+
+/* ---------- feedback ---------- */
+const feedbackForm = document.getElementById('feedback');
+const feedbackMessage = document.getElementById('error-msg');
+if(feedbackForm && feedbackMessage){
+  feedbackForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    const name = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    feedbackMessage.className = 'feedback-message';
+
+    if(!name || !email){
+      feedbackMessage.textContent = 'Please give us your name and email. We cannot professionally judge you without them.';
+      feedbackMessage.classList.add('show','error');
+      return;
+    }
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      feedbackMessage.textContent = 'That email looks suspicious. Even PERFECT.DAY™ has standards.';
+      feedbackMessage.classList.add('show','error');
+      return;
+    }
+
+    feedbackMessage.textContent = message
+      ? `Thanks, ${name}. Your feedback has been received and will be emotionally reviewed.`
+      : `Thanks, ${name}. We received your feedback-shaped silence.`;
+    feedbackMessage.classList.add('show','success');
+    feedbackForm.reset();
+  });
+}
+
+document.querySelectorAll('.footer-nav button[data-nav]').forEach(b=>{
+  b.addEventListener('click', ()=> showView(b.dataset.nav));
+});
+
+</script>
+</body>
+</html>
